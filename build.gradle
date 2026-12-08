@@ -28,6 +28,7 @@ repositories {
         name = "hytale-release"
         url = uri("https://maven.hytale.com/release")
     }
+    // RELEASE DAY 2026-12-10: switch hytale_server_version to 0.8.0 and drop the pre-release repo/range alternative if no longer needed
     maven {
         name = "hytale-pre-release"
         url = uri("https://maven.hytale.com/pre-release")

@@ -1,3 +1,10 @@
+# 1.0.39-aselion.7-pre0.8.0 (Aselion fork, Hytale 0.8 pre-release line)
+
+* Port to Hytale 0.8 (built against 0.8.0-pre.8); loads on 0.8 releases and pre-releases only (`ServerVersion`
+  `>=0.8.0 <0.9.0 || >=0.8.0-pre.1 <0.9.0`). No behaviour changes: block interactions pass the new `ChunkGrid`,
+  chunk keep-alive reads sections from the chunk grid, the scheduler is `HytaleServer.get().getTaskScheduler()`,
+  tamed-NPC checks use `NPCComponent`, the world map tracker is read from `PlayerRef`.
+
 # 1.0.39-aselion.6-pre0.7.1 (Aselion fork, Hytale 0.7 pre-release line)
 
 * Claim chunk loading by activity (ASL-573): every claimed chunk of a party stays loaded while at least one member was
