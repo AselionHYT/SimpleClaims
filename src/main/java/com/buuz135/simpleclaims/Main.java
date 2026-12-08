@@ -130,7 +130,7 @@ public class Main extends JavaPlugin {
         // Aselion fork: claim chunk loading for active parties, inert unless ChunkLoading.Enabled is set (logs "chunk loading: off|on").
         ChunkLoadManager.start(CONFIG.get().getChunkLoading(), new DatabaseChunkLoadStore(ClaimManager.getInstance()),
                 (task, periodMillis) -> {
-                    var future = HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(task, periodMillis, periodMillis, TimeUnit.MILLISECONDS);
+                    var future = HytaleServer.get().getTaskScheduler().scheduleAtFixedRate(task, periodMillis, periodMillis, TimeUnit.MILLISECONDS);
                     return () -> future.cancel(false);
                 },
                 new ChunkLoadManager.Log() {

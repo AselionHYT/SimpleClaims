@@ -2,7 +2,6 @@ package com.buuz135.simpleclaims.chunkload;
 
 import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.chunk.ChunkColumn;
 import com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.ChunkSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
@@ -36,19 +35,18 @@ final class ChunkKeepAlive {
             try {
                 var ref = chunks.getChunkReference(key);
                 var chunk = ref == null || !ref.isValid() ? null : store.getComponent(ref, WorldChunk.getComponentType());
-                if (chunk != null) {
-                    chunk.resetActiveTimer();
-                    chunk.resetKeepAlive();
-                }
+                // Since 0.8 the active timer is kept per section (below); the column keeps only its keep-alive.
+                if (chunk != null) chunk.resetKeepAlive();
                 if (chunk == null || store.getArchetype(ref).contains(nonTicking)) {
                     // Not loaded (e.g. after a restart) or already asleep: load it and make it tick again.
                     chunks.getChunkReferenceAsync(key, GetChunkFlags.SET_TICKING);
                     continue;
                 }
-                var column = store.getComponent(ref, ChunkColumn.getComponentType());
-                boolean asleep = column == null;
+                boolean asleep = false;
                 for (int y = 0; !asleep && y < ChunkUtil.HEIGHT_SECTIONS; y++) {
-                    var sectionRef = column.getSection(y);
+                    // Since 0.8 sections load one by one and the grid keeps them; ChunkColumn.getSections() is
+                    // only filled while the column is generated or saved.
+                    var sectionRef = chunks.getChunkSectionReference(ChunkUtil.xOfChunkIndex(key), y, ChunkUtil.zOfChunkIndex(key));
                     var section = sectionRef == null || !sectionRef.isValid() ? null : store.getComponent(sectionRef, ChunkSection.getComponentType());
                     if (section == null || store.getArchetype(sectionRef).contains(nonTicking)) {
                         asleep = true;
